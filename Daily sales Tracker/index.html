@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sales Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₦</span>
+      <div>
+        <h1>Daily Sales Book</h1>
+        <p class="brand-sub">Track what you sell, every single day</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="shop">Shop</button>
+      <button class="tab-btn" data-tab="cart">
+        Cart <span class="badge" id="cart-badge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="sales">Today's Sales</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SHOP PAGE -->
+    <section id="shop" class="page active">
+
+      <form id="add-product-form" class="add-product-form">
+        <h2>Your items</h2>
+        <div class="form-row">
+          <input type="text" id="product-name" placeholder="Item name (e.g. Rice, 1 bag)" required>
+          <input type="number" id="product-price" placeholder="Price (₦)" min="0" step="1" required>
+          <button type="submit" class="btn btn-primary">Add item</button>
+        </div>
+      </form>
+
+      <div class="product-grid" id="product-grid">
+        <!-- products here -->
+      </div>
+
+      <p class="empty-state" id="shop-empty" hidden>
+        No items yet. Add your first item above to start selling.
+      </p>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cart" class="page">
+      <h2>Cart</h2>
+
+      <div class="cart-layout">
+        <div class="cart-list" id="cart-list">
+          <!-- cart items should render here -->
+        </div>
+
+        <aside class="receipt" id="receipt">
+          <div class="receipt-header">
+            <p class="receipt-title">Receipt</p>
+            <p class="receipt-sub" id="receipt-date"></p>
+          </div>
+          <div class="receipt-lines" id="receipt-lines"></div>
+          <div class="receipt-total">
+            <span>Total</span>
+            <span id="cart-total">₦0</span>
+          </div>
+          <button id="checkout-btn" class="btn btn-primary btn-full">Complete sale</button>
+          <button id="clear-cart-btn" class="btn btn-ghost btn-full">Clear cart</button>
+          <p class="empty-state" id="cart-empty" hidden>Cart is empty. Go add items from the Shop tab.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SALES PAGE -->
+    <section id="sales" class="page">
+      <div class="sales-header">
+        <div>
+          <h2>Today's Sales</h2>
+          <p class="brand-sub" id="sales-date"></p>
+        </div>
+        <div class="sales-total-card">
+          <p class="sales-total-label">Total made today</p>
+          <p class="sales-total-value" id="sales-total">₦0</p>
+        </div>
+      </div>
+
+      <div class="sales-list" id="sales-list">
+        <!-- sale entries render here -->
+      </div>
+
+      <p class="empty-state" id="sales-empty" hidden>
+        No sales recorded today yet. Sales you complete in the Cart will show up here.
+      </p>
+
+      <button id="end-day-btn" class="btn btn-ghost">End day &amp; clear list</button>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
